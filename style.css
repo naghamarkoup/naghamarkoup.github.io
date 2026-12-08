@@ -1,6 +1,6 @@
 /* Nagham Arkoup portfolio — page styles (her brand: black + dark red) */
-@font-face{font-family:'Space Grotesk';src:url('./fonts/spacegrotesk.woff2') format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'Inter';src:url('./fonts/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('./spacegrotesk.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Inter';src:url('./inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
 
 :root{
   --na-bg:#050507;
