@@ -263,7 +263,7 @@ body{background:#050507}
 /* ---------- phones: compact work cards ---------- */
 @media (max-width:600px){
   .na-work{gap:14px}
-  .na-shot img{aspect-ratio:16/10;max-height:225px}
+  .na-shot img{aspect-ratio:auto;max-height:260px}
   .na-shot::after{background:linear-gradient(180deg,rgba(8,8,10,0) 52%,rgba(8,8,10,.6))}
   .na-idx{top:10px;left:10px;font-size:10.5px;padding:4px 8px;border-radius:8px}
   .na-go{top:10px;right:10px;width:32px;height:32px;font-size:13px}
