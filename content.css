@@ -146,3 +146,11 @@ section[id]{scroll-margin-top:76px}
 /* ---------- whole project card is the link ---------- */
 .na-card .na-card-link a::after{content:"";position:absolute;inset:0;z-index:5;border-radius:inherit}
 .na-card .na-card-link a:focus-visible::after{outline:2px solid #e11d2e;outline-offset:-3px;border-radius:inherit}
+
+/* ---------- education sub-headings and dates ---------- */
+.nx-edu-sub{
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#e11d2e;font-weight:600;
+  padding:20px 14px 4px;border-bottom:1px solid rgba(255,255,255,.07);
+}
+.nx-edu-when{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#a7a6ae;margin:7px 0 6px}
+@media (min-width:768px){.nx-edu-sub{padding:22px 16px 6px}}
