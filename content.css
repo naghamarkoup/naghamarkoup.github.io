@@ -154,3 +154,11 @@ section[id]{scroll-margin-top:76px}
 }
 .nx-edu-when{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#a7a6ae;margin:7px 0 6px}
 @media (min-width:768px){.nx-edu-sub{padding:22px 16px 6px}}
+
+/* ---------- certifications ---------- */
+.nx-certs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 18px}
+.nx-certs span{
+  font-size:10.5px;line-height:1.35;color:#cfcfd6;padding:6px 9px;border-radius:7px;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);
+}
+@media (min-width:768px){.nx-certs{padding:14px 16px 22px}.nx-certs span{font-size:11px}}
