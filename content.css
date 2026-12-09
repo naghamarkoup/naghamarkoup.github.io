@@ -122,3 +122,21 @@ section[id]{scroll-margin-top:76px}
   .nx-dot-live{animation:none}
   .nx-edu-row,.nx-edu-row::before{transition:none}
 }
+
+/* ---------- availability accent + CV button ---------- */
+.nx-remote{color:#e11d2e;font-weight:700;margin-left:1px}
+.nx-nav-cv{
+  display:inline-flex;align-items:center;gap:4px;margin-left:auto;
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#fff;
+  border:1px solid rgba(255,255,255,.13);border-radius:9px;padding:8px 11px;
+  transition:border-color .3s,color .3s;
+}
+.nx-nav-cv:hover{border-color:rgba(225,29,46,.6);color:#e11d2e}
+.nx-co-note{font-size:.6em;font-weight:600;letter-spacing:0;text-transform:none;color:#a7a6ae;display:inline-block}
+
+@media (max-width:600px){
+  .nx-avail{font-size:10px;letter-spacing:.08em;padding:6px 10px;gap:7px;white-space:nowrap}
+  .nx-avail .nx-remote{font-size:8.5px;padding:2px 6px;border-radius:5px;background:rgba(181,18,27,.24);border:1px solid rgba(225,29,46,.55)}
+  .na-cta .nx-cv-btn{width:100%;justify-content:center}
+  .nx-nav-cv{padding:7px 9px;font-size:10px}
+}
