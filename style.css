@@ -260,20 +260,28 @@ body{background:#050507}
   .na-dot{display:none}
 }
 
+/* short link label, phones only */
+.lbl-short{display:none}
+
 /* ---------- phones: compact work cards ---------- */
 @media (max-width:600px){
-  .na-work{gap:14px}
-  .na-shot img{aspect-ratio:auto;max-height:260px}
-  .na-shot::after{background:linear-gradient(180deg,rgba(8,8,10,0) 52%,rgba(8,8,10,.6))}
-  .na-idx{top:10px;left:10px;font-size:10.5px;padding:4px 8px;border-radius:8px}
-  .na-go{top:10px;right:10px;width:32px;height:32px;font-size:13px}
-  .na-body{padding:13px 14px 15px}
-  .na-body h3{font-size:clamp(19px,5.2vw,24px)}
-  .na-meta{margin:6px 0 8px;font-size:10px;letter-spacing:.12em}
-  .na-body p{font-size:13px;line-height:1.55}
-  .na-tags{margin-top:11px;gap:6px}
-  .na-tag{font-size:10px;padding:4px 8px}
-  .na-card-link a{font-size:10.5px}
+  .na-work{gap:12px}
+  .na-shot img{aspect-ratio:auto;height:160px;max-height:none;object-fit:cover;object-position:center}
+  .na-shot::after{background:linear-gradient(180deg,rgba(8,8,10,0) 58%,rgba(8,8,10,.5))}
+  .na-idx{top:9px;left:9px;font-size:9.5px;padding:3px 7px;border-radius:7px}
+  .na-go{top:9px;right:9px;width:26px;height:26px;font-size:11px}
+  .na-body{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:8px;padding:10px 12px 12px}
+  .na-body h3{font-size:16.5px;line-height:1.06;grid-column:1 / -1}
+  .na-body h3 .na-ar{font-size:.5em;margin-left:6px}
+  .na-meta{margin:4px 0 5px;font-size:9px;letter-spacing:.1em;grid-column:1 / -1}
+  .na-body > p:not(.na-card-link){font-size:11.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;grid-column:1 / -1}
+  .na-tags{margin-top:8px;gap:5px;flex-wrap:nowrap;overflow:hidden;min-width:0}
+  .na-tag{font-size:8.5px;padding:3px 6px;letter-spacing:.06em}
+  .na-tag:nth-child(n+3){display:none}
+  .na-card-link{margin:8px 0 0;justify-self:end;white-space:nowrap}
+  .na-card-link a{font-size:9px;letter-spacing:.06em}
+  .lbl-long{display:none}
+  .lbl-short{display:inline}
 }
 
 /* ---------- phones: keep the motion light ---------- */
