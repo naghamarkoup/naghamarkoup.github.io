@@ -140,3 +140,7 @@ section[id]{scroll-margin-top:76px}
   .na-cta .nx-cv-btn{width:100%;justify-content:center}
   .nx-nav-cv{padding:7px 9px;font-size:10px}
 }
+
+/* ---------- whole project card is the link ---------- */
+.na-card .na-card-link a::after{content:"";position:absolute;inset:0;z-index:5;border-radius:inherit}
+.na-card .na-card-link a:focus-visible::after{outline:2px solid #e11d2e;outline-offset:-3px;border-radius:inherit}
