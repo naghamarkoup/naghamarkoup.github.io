@@ -311,3 +311,12 @@ body{background:#050507}
   .na-card,.na-btn,.na-socials a,.na-tools span,.na-xp-row,.na-step,.na-mail,.na-idx,.na-go,.na-shot img{transition:none}
   .na-card:hover,.na-card:hover .na-shot img,.na-card:hover .na-go,.na-card:hover .na-idx{transform:none}
 }
+
+
+/* ---------- Wanas card: live app link + case study ---------- */
+.na-card--wanas .na-card-link{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;white-space:normal}
+.na-card--wanas .na-card-live{position:relative;z-index:6}
+.na-card--wanas .na-card-sep{color:rgba(255,255,255,.32);font-size:12px;line-height:1;position:relative;z-index:6}
+@media (max-width:600px){
+  .na-card--wanas .na-card-link{grid-column:1 / -1;justify-self:start;margin-top:8px;gap:4px 8px}
+}
