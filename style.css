@@ -320,3 +320,19 @@ body{background:#050507}
 @media (max-width:600px){
   .na-card--wanas .na-card-link{grid-column:1 / -1;justify-self:start;margin-top:8px;gap:4px 8px}
 }
+
+/* ---------- Twin Tech: text-only project overview ---------- */
+.na-card--twin{
+  background:linear-gradient(115deg,rgba(225,29,46,.075),transparent 75%),var(--na-panel);
+  border-left:3px solid var(--na-red-bright);
+}
+.na-card--twin:hover{transform:none;box-shadow:none;border-color:var(--na-line);border-left-color:var(--na-red-bright)}
+.na-card--twin::after{display:none}
+.na-card--twin .na-body{display:block;padding:clamp(18px,3vw,32px)}
+.na-card--twin .na-meta{margin:0 0 8px}
+.na-card--twin h3{margin:0 0 12px;font-size:clamp(20px,4.2vw,28px);line-height:1.08}
+.na-card--twin .na-body > p:not(.na-card-link){display:block;overflow:visible;font-size:14px;line-height:1.55}
+.na-card--twin .na-body > p.na-twin-note{
+  margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--na-line);
+  color:var(--na-muted);font-size:13px;
+}
