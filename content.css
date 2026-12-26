@@ -424,3 +424,23 @@ body.nx-menu-open{overflow:hidden}
 /* the badge sits centred with the name column on desktop and centred on phones */
 @media (min-width:1024px){.na-ident{align-self:center}}
 @media (max-width:1023px){.na-ident{align-self:center;margin:0 auto}}
+
+/* ---------- hero: badge always on the right, shorter lanyard ---------- */
+@media (max-width:1023px){
+  .na-ident{order:0;align-self:center}
+  .na-hero-copy>.nx-avail{order:1;background:rgba(181,18,27,.14)}
+  .na-hero-copy>h1{order:2}
+  .na-hero-copy>.na-hero-title{order:2}
+  .na-hero-copy>.na-lead{order:3}
+  .na-hero-copy>.na-cta{order:4}
+  .na-facts{order:5}
+  .na-hero{padding-top:48px}
+}
+@media (min-width:1024px){
+  .na-hero{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:clamp(40px,5vw,76px)}
+  .na-hero-copy{order:1;flex:1 1 auto;min-width:0;align-self:flex-start}
+  .na-ident{order:2;flex:0 0 auto;margin:0;align-self:flex-start}
+  html[dir="rtl"] .na-ident{order:0}
+  html[dir="rtl"] .na-hero-copy{order:1}
+  .na-facts{order:3;flex:1 0 100%}
+}
