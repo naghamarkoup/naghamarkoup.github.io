@@ -1,0 +1,78 @@
+/* Nagham Arkoup — motion layer (loaded by index.html and ar.html).
+   Everything here is transform/opacity only and switches off for
+   prefers-reduced-motion users. */
+
+/* ---------- sticky nav that shrinks ---------- */
+.nx-nav{
+  transition:height .35s var(--na-soft),padding .35s var(--na-soft),
+             background .35s var(--na-soft),box-shadow .35s var(--na-soft);
+}
+.nx-nav .nx-mark{transition:transform .35s var(--na-soft),opacity .3s}
+.nx-nav.is-scrolled{
+  height:48px;
+  padding-top:5px;
+  padding-bottom:5px;
+  background:rgba(5,5,7,.92);
+  box-shadow:0 12px 34px -22px rgba(0,0,0,.95);
+}
+.nx-nav.is-scrolled .nx-mark{transform:scale(.95)}
+
+/* ---------- word-by-word heading reveal ---------- */
+.na-split .mw{display:inline-block}
+.na-split .mi{
+  display:inline-block;
+  transform:translateY(.55em);
+  opacity:0;
+  transition:transform .7s var(--na-soft),opacity .5s var(--na-soft);
+  transition-delay:calc(var(--i,0) * 45ms);
+}
+.na-split.is-in .mi{transform:none;opacity:1}
+/* the h1 already rises as a block; the words carry the motion instead */
+.na-hero h1.na-split.na-hero-line{animation:none}
+
+/* ---------- paragraph / description stagger inside revealed blocks ---------- */
+.na-rv .na-body > p:not(.na-card-link),
+.na-rv .nx-about-copy p,
+.na-rv .na-svc-item p,
+.na-rv .na-step p{
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity .6s var(--na-soft),transform .6s var(--na-soft);
+}
+.na-rv.is-in .na-body > p:not(.na-card-link),
+.na-rv.is-in .nx-about-copy p,
+.na-rv.is-in .na-svc-item p,
+.na-rv.is-in .na-step p{
+  opacity:1;
+  transform:none;
+}
+.na-rv .nx-about-copy p:nth-of-type(2){transition-delay:.08s}
+.na-rv .nx-about-copy p:nth-of-type(3){transition-delay:.16s}
+
+/* ---------- project cards: a touch more lift on hover (pointer devices only) ---------- */
+@media (hover:hover) and (pointer:fine){
+  .na-card:not(.na-card--twin){
+    transition:transform .55s var(--na-soft),border-color .45s,box-shadow .45s,
+               opacity .75s var(--na-soft) calc(var(--i,0) * 80ms);
+  }
+  .na-card:not(.na-card--twin):hover,
+  .na-card:not(.na-card--twin):focus-visible{
+    transform:translateY(-6px);
+    box-shadow:0 34px 60px -38px rgba(0,0,0,.95),0 0 0 1px rgba(225,29,46,.16);
+  }
+  .na-card:not(.na-card--twin).is-in:hover .na-shot img{transform:scale(1.05)}
+}
+
+/* ---------- respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  .nx-nav,.nx-nav .nx-mark{transition:none}
+  .nx-nav.is-scrolled{height:56px;padding-top:12px;padding-bottom:12px;box-shadow:none}
+  .nx-nav.is-scrolled .nx-mark{transform:none}
+  .na-split .mi{opacity:1;transform:none;transition:none}
+  .na-rv .na-body > p:not(.na-card-link),
+  .na-rv .nx-about-copy p,
+  .na-rv .na-svc-item p,
+  .na-rv .na-step p{opacity:1;transform:none;transition:none}
+  .na-card:not(.na-card--twin):hover,
+  .na-card:not(.na-card--twin):focus-visible{transform:none;box-shadow:none}
+}
