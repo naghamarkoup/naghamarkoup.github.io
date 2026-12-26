@@ -8,7 +8,7 @@
   /* ---------- 1. sticky nav that shrinks after the first scroll ---------- */
   var parallax = function () {};
   var nav = document.querySelector('.nx-nav');
-  if (nav && !reduceMotion) {
+  if (nav) {
     var ticking = false;
     var syncNav = function () {
       if (ticking) return;
@@ -238,5 +238,20 @@
     counters.forEach(function (c) { io.observe(c); });
   } else {
     headings.forEach(function (h) { h.classList.add('is-in'); });
+  }
+
+  /* ---------- hero lanyard strap reaches the top edge of the page ---------- */
+  var lanyard = document.querySelector('.na-lanyard');
+  var sizeStrap = function () {
+    if (!lanyard) return;
+    var top = 0, el = lanyard;
+    while (el) { top += el.offsetTop; el = el.offsetParent; }
+    lanyard.style.setProperty('--na-ext', Math.max(0, Math.round(top)) + 'px');
+  };
+  if (lanyard) {
+    sizeStrap();
+    window.addEventListener('resize', sizeStrap, { passive: true });
+    window.addEventListener('load', sizeStrap);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeStrap);
   }
 })();

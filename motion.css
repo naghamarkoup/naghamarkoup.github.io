@@ -2,20 +2,33 @@
    Everything here is transform/opacity only and switches off for
    prefers-reduced-motion users. */
 
-/* ---------- sticky nav that shrinks ---------- */
+/* ---------- sticky nav that shrinks into a glass bar ---------- */
 .nx-nav{
-  transition:height .35s var(--na-soft),padding .35s var(--na-soft),
-             background .35s var(--na-soft),box-shadow .35s var(--na-soft);
+  transition:height .2s ease,padding .2s ease,background-color .2s ease,
+             border-color .2s ease,box-shadow .2s ease;
 }
-.nx-nav .nx-mark{transition:transform .35s var(--na-soft),opacity .3s}
+.nx-nav .nx-mark,.nx-nav .nx-links a,.nx-nav .nx-nav-cta,.nx-nav .nx-lang a{
+  transition:font-size .2s ease,padding .2s ease,color .2s ease,transform .2s ease,opacity .2s ease;
+}
 .nx-nav.is-scrolled{
-  height:48px;
-  padding-top:5px;
-  padding-bottom:5px;
-  background:rgba(5,5,7,.92);
-  box-shadow:0 12px 34px -22px rgba(0,0,0,.95);
+  height:50px;
+  padding-top:9px;
+  padding-bottom:9px;
+  background:rgba(6,6,9,.52);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  backdrop-filter:blur(16px) saturate(140%);
+  border-bottom-color:rgba(225,29,46,.30);
+  box-shadow:0 12px 30px -26px rgba(0,0,0,.95);
 }
-.nx-nav.is-scrolled .nx-mark{transform:scale(.95)}
+.nx-nav.is-scrolled .nx-mark{font-size:11px;transform:scale(.98)}
+.nx-nav.is-scrolled .nx-links a{font-size:10px}
+.nx-nav.is-scrolled .nx-nav-cta{padding:6px 12px;font-size:9.5px}
+.nx-nav.is-scrolled .nx-lang a{font-size:9.5px}
+/* fallback for browsers without backdrop-filter */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .nx-nav.is-scrolled{background:rgba(6,6,9,.95)}
+}
+@media (max-width:600px){.nx-nav.is-scrolled{height:48px}}
 
 /* ---------- word-by-word heading reveal ---------- */
 .na-split .mw{display:inline-block}
@@ -65,9 +78,7 @@
 
 /* ---------- respect reduced motion ---------- */
 @media (prefers-reduced-motion: reduce){
-  .nx-nav,.nx-nav .nx-mark{transition:none}
-  .nx-nav.is-scrolled{height:56px;padding-top:12px;padding-bottom:12px;box-shadow:none}
-  .nx-nav.is-scrolled .nx-mark{transform:none}
+  .nx-nav,.nx-nav .nx-mark,.nx-nav .nx-links a,.nx-nav .nx-nav-cta,.nx-nav .nx-lang a{transition:none}
   .na-split .mi{opacity:1;transform:none;transition:none}
   .na-rv .na-body > p:not(.na-card-link),
   .na-rv .nx-about-copy p,

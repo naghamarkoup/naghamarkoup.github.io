@@ -266,7 +266,7 @@ body.nx-menu-open{overflow:hidden}
 }
 .na-badge-id{
   position:absolute;left:0;right:0;bottom:0;z-index:2;padding:30px 11px 11px;
-  display:flex;flex-direction:column;gap:4px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;
   background:linear-gradient(180deg,rgba(8,8,10,0) 0%,rgba(8,8,10,.72) 42%,rgba(8,8,10,.96) 100%);
 }
 .na-badge-id b{font:700 12.5px/1.1 'Space Grotesk',ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;color:#fff}
@@ -383,4 +383,35 @@ body.nx-menu-open{overflow:hidden}
 }
 @media (prefers-reduced-motion: reduce){
   .na-sel-card{transition:none}
+}
+
+/* ---------- hero lanyard strap: hangs from the top edge of the page ---------- */
+.na-ident{position:relative;z-index:1}
+.na-swing{transform-origin:50% calc(-1 * var(--na-ext,0px))}
+.na-strap{margin-top:calc(-1 * var(--na-ext,0px));height:calc(104px + var(--na-ext,0px))}
+@media (max-width:600px){.na-strap{height:calc(66px + var(--na-ext,0px))}}
+
+/* ---------- hero: two-column desktop layout (badge beside the name) ---------- */
+.na-hero-copy{min-width:0}
+@media (max-width:1023px){
+  .na-hero{display:flex;flex-direction:column}
+  .na-hero-copy{display:contents}
+  .na-ident{order:1}
+  .na-hero-copy>.nx-avail{order:0}
+  .na-hero-copy>h1{order:2}
+  .na-hero-copy>.na-lead{order:3}
+  .na-hero-copy>.na-cta{order:4}
+  .na-facts{order:5}
+  /* the strap passes behind the availability pill on small screens */
+  .nx-avail{position:relative;z-index:2;background:linear-gradient(rgba(181,18,27,.14),rgba(181,18,27,.14)),#08080b}
+}
+@media (min-width:1024px){
+  .na-hero{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ident copy" "facts facts";
+    align-items:start;column-gap:clamp(40px,5vw,76px)}
+  .na-ident{grid-area:ident;align-self:start;margin:0}
+  .na-hero-copy{grid-area:copy;align-self:center}
+  .na-facts{grid-area:facts}
+  .na-hero h1{font-size:clamp(46px,7vw,104px);margin-top:0}
+  .na-hero h1 .na-out{display:block}
+  .na-hero-copy .nx-avail{margin-bottom:24px}
 }
