@@ -348,9 +348,3 @@ body{background:#050507}
 .na-card--alanetch .na-shot::after{background:linear-gradient(180deg,rgba(8,8,10,0) 66%,rgba(8,8,10,.55))}
 .na-card--alanetch .na-card-live{position:relative;z-index:6}
 
-/* ---------- output stats band under the work grid ---------- */
-.na-stats{display:grid;grid-template-columns:1fr;gap:1px;margin:44px 0 0;border:1px solid var(--na-line);border-top-color:rgba(225,29,46,.45);border-radius:var(--na-r);overflow:hidden;background:var(--na-line)}
-.na-stat{padding:22px 22px 20px;background:linear-gradient(180deg,rgba(255,255,255,.024),rgba(255,255,255,0)),var(--na-bg)}
-.na-stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4.4vw,36px);font-weight:700;line-height:1;letter-spacing:-.02em}
-.na-stat span{display:block;margin-top:9px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--na-muted);line-height:1.5}
-@media (min-width:768px){.na-stats{grid-template-columns:repeat(3,1fr)}}
