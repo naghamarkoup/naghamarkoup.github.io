@@ -76,3 +76,26 @@
   .na-card:not(.na-card--twin):hover,
   .na-card:not(.na-card--twin):focus-visible{transform:none;box-shadow:none}
 }
+
+/* ---------- project images: reveal wipe, Ken Burns, light parallax ---------- */
+.na-shot{clip-path:inset(0 0 0 0);transition:clip-path 1s var(--na-soft)}
+.na-card:not(.is-in) .na-shot{clip-path:inset(0 0 100% 0)}
+
+.na-px{display:block;will-change:transform;transform:translate3d(0,0,0)}
+.na-kb{display:block;transform-origin:50% 50%;will-change:transform}
+@keyframes naKen{
+  0%{transform:scale(1.05) translate3d(0,0,0)}
+  100%{transform:scale(1.1) translate3d(-1.1%,-1.2%,0)}
+}
+.na-card.is-live .na-kb{
+  animation:naKen 28s ease-in-out infinite alternate;
+  animation-play-state:running;
+}
+.na-card.is-in:hover .na-shot img{transform:scale(1.02)}
+
+@media (prefers-reduced-motion: reduce){
+  .na-shot,.na-card:not(.is-in) .na-shot{clip-path:none;transition:none}
+  .na-card.is-live .na-kb{animation:none}
+  .na-px{transform:none!important;will-change:auto}
+  .na-kb{will-change:auto}
+}

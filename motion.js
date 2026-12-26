@@ -6,6 +6,7 @@
   var hasIO = 'IntersectionObserver' in window;
 
   /* ---------- 1. sticky nav that shrinks after the first scroll ---------- */
+  var parallax = function () {};
   var nav = document.querySelector('.nx-nav');
   if (nav && !reduceMotion) {
     var ticking = false;
@@ -15,10 +16,12 @@
       window.requestAnimationFrame(function () {
         if (window.scrollY > 24) nav.classList.add('is-scrolled');
         else nav.classList.remove('is-scrolled');
+        parallax();
         ticking = false;
       });
     };
     window.addEventListener('scroll', syncNav, { passive: true });
+    window.addEventListener('resize', syncNav, { passive: true });
     syncNav();
   }
 
@@ -97,6 +100,96 @@
     };
     el.textContent = format(0);
     window.requestAnimationFrame(step);
+  }
+
+  /* ---------- 4. project images: parallax layers + Ken Burns while on screen ---------- */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.na-card'));
+  var liveCards = [];
+
+  if (!reduceMotion && hasIO) {
+    cards.forEach(function (card) {
+      var shot = card.querySelector('.na-shot');
+      if (!shot) return;
+      var img = shot.querySelector('img');
+      if (!img || img.parentNode.classList.contains('na-kb')) return;
+      var px = document.createElement('div');
+      px.className = 'na-px';
+      var kb = document.createElement('div');
+      kb.className = 'na-kb';
+      shot.insertBefore(px, img);
+      px.appendChild(kb);
+      kb.appendChild(img);
+    });
+
+    var cardIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var card = entry.target;
+        if (entry.isIntersecting) {
+          card.classList.add('is-live');
+          if (liveCards.indexOf(card) < 0) liveCards.push(card);
+        } else {
+          card.classList.remove('is-live');
+          var at = liveCards.indexOf(card);
+          if (at >= 0) liveCards.splice(at, 1);
+        }
+      });
+    }, { threshold: 0 });
+    cards.forEach(function (card) { cardIO.observe(card); });
+  }
+
+  parallax = function () {
+    if (!liveCards.length) return;
+    var vh = window.innerHeight || 800;
+    var amp = window.innerWidth < 720 ? 6 : 10;
+    liveCards.forEach(function (card) {
+      var px = card.querySelector('.na-px');
+      if (!px) return;
+      var rect = card.getBoundingClientRect();
+      if (rect.bottom < -80 || rect.top > vh + 80) return;
+      var progress = (rect.top + rect.height / 2 - vh / 2) / vh;
+      progress = Math.max(-1, Math.min(1, progress));
+      px.style.transform = 'translate3d(0,' + (progress * amp).toFixed(2) + 'px,0)';
+    });
+  };
+
+  /* ---------- 5. hero flip card: portrait / QR ---------- */
+  var flip = document.querySelector('.na-flip');
+  if (flip) {
+    var hoverCapable = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+    var pinned = false;
+    var hovering = false;
+    var isFlipped = function () { return flip.classList.contains('is-flipped'); };
+    var setFlipped = function (on) {
+      flip.classList.toggle('is-flipped', on);
+      flip.setAttribute('aria-pressed', on ? 'true' : 'false');
+    };
+    var toggle = function () {
+      pinned = !isFlipped();
+      setFlipped(!isFlipped());
+    };
+
+    flip.addEventListener('click', toggle);
+    flip.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+    if (hoverCapable) {
+      flip.addEventListener('mouseenter', function () { hovering = true; if (!pinned) setFlipped(true); });
+      flip.addEventListener('mouseleave', function () { hovering = false; if (!pinned) setFlipped(false); });
+    }
+    flip.addEventListener('focus', function () { if (!pinned) setFlipped(true); });
+    flip.addEventListener('blur', function () { if (!pinned && !hovering) setFlipped(false); });
+
+    if (!reduceMotion) {
+      window.setInterval(function () {
+        if (document.hidden || hovering || pinned || flip === document.activeElement) return;
+        var rect = flip.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > (window.innerHeight || 800)) return;
+        setFlipped(!isFlipped());
+      }, 4500);
+    }
   }
 
   /* ---------- 4. reveal once, on first entry ---------- */
