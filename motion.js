@@ -199,7 +199,7 @@
       setFlipped(!isFlipped());
     };
 
-    flip.addEventListener('click', toggle);
+    flip.addEventListener('click', function (e) { if (e.target.closest('a')) return; toggle(); });
     flip.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
         e.preventDefault();

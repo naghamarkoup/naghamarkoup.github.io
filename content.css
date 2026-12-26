@@ -220,28 +220,83 @@ body.nx-menu-open{overflow:hidden}
 /* ---------- hero flip card (portrait / QR) ---------- */
 .na-ident{display:flex;align-items:center;gap:16px;margin:0 0 4px}
 .na-ident .na-eyebrow{margin:0}
+/* ---------- hero lanyard ID badge ---------- */
+.na-lanyard{flex:none;display:block}
+.na-swing{transform-origin:50% 0;animation:naSwing 7.5s ease-in-out infinite;will-change:transform}
+@keyframes naSwing{0%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}100%{transform:rotate(-2.2deg)}}
+.na-strap{
+  width:30px;height:104px;margin:0 auto;border-radius:2px 2px 0 0;overflow:hidden;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,rgba(0,0,0,0) 1px 3px),
+    linear-gradient(180deg,#1d1e23,#0d0d10);
+  border:1px solid rgba(255,255,255,.14);border-bottom:0;
+  display:flex;justify-content:center;gap:4px;
+  box-shadow:inset 2px 0 rgba(225,29,46,.4),inset -2px 0 rgba(225,29,46,.4),0 8px 20px -14px rgba(0,0,0,.95);
+}
+.na-strap span{
+  writing-mode:vertical-rl;font:600 5.5px/1 'Space Grotesk',ui-sans-serif,system-ui,sans-serif;
+  letter-spacing:.18em;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;height:100%;
+}
+.na-clip{width:34px;height:46px;margin:-2px auto -10px;display:block;position:relative;z-index:3}
+.na-clip svg{display:block;width:100%;height:100%}
 .na-flip{
-  width:156px;height:156px;flex:none;perspective:1000px;cursor:pointer;position:relative;
-  border:0;padding:0;background:none;border-radius:18px;-webkit-tap-highlight-color:transparent;
+  width:196px;height:286px;flex:none;perspective:1200px;cursor:pointer;position:relative;
+  border:0;padding:0;background:none;border-radius:14px;-webkit-tap-highlight-color:transparent;
+  margin:0 auto;
 }
 .na-flip:focus-visible{outline:2px solid #e11d2e;outline-offset:4px}
 .na-flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .85s var(--na-soft)}
 .na-flip.is-flipped .na-flip-inner{transform:rotateY(180deg)}
 .na-flip-face{
-  position:absolute;inset:0;border-radius:18px;overflow:hidden;background:#0c0c0f;
+  position:absolute;inset:0;border-radius:14px;overflow:hidden;background:#0c0c0f;
   -webkit-backface-visibility:hidden;backface-visibility:hidden;
-  border:1px solid rgba(225,29,46,.45);
-  box-shadow:0 18px 40px -26px rgba(225,29,46,.95),0 0 0 3px rgba(8,8,10,.85);
+  border:1px solid rgba(225,29,46,.5);
+  box-shadow:0 30px 50px -30px rgba(225,29,46,.85),0 20px 44px -26px rgba(0,0,0,.95);
 }
-.na-flip-front img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;display:block}
+.na-flip-front img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;display:block}
+.na-badge-mono{
+  position:absolute;top:9px;inset-inline-start:9px;z-index:2;
+  font:700 8px/1 'Space Grotesk',ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;
+  color:#fff;background:rgba(225,29,46,.94);border-radius:4px;padding:4px 5px;
+}
+.na-badge-strip{
+  position:absolute;top:40px;bottom:64px;inset-inline-end:7px;z-index:2;
+  writing-mode:vertical-rl;font:600 5px/1 'Space Grotesk',ui-sans-serif,system-ui,sans-serif;
+  letter-spacing:.26em;color:rgba(255,255,255,.6);text-transform:uppercase;
+}
+.na-badge-id{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;padding:30px 11px 11px;
+  display:flex;flex-direction:column;gap:4px;
+  background:linear-gradient(180deg,rgba(8,8,10,0) 0%,rgba(8,8,10,.72) 42%,rgba(8,8,10,.96) 100%);
+}
+.na-badge-id b{font:700 12.5px/1.1 'Space Grotesk',ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;color:#fff}
+.na-badge-id em{
+  font:600 6.5px/1 'Space Grotesk',ui-sans-serif,system-ui,sans-serif;letter-spacing:.2em;
+  text-transform:uppercase;color:#ff6b78;font-style:normal;
+}
 .na-flip-back{
-  transform:rotateY(180deg);background:#0c0c0f;color:#e8e8e8;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;
+  transform:rotateY(180deg);background:#0b0b0e;color:#e8e8e8;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:11px 9px;
 }
-.na-flip-back img{width:70%;height:auto;display:block;border-radius:5px;background:#fff;padding:5px}
+.na-badge-who{font:700 7px/1 'Space Grotesk',ui-sans-serif,system-ui,sans-serif;letter-spacing:.18em;color:#fff;text-transform:uppercase}
+.na-badge-bio{font:500 6.5px/1.4 'Space Grotesk',ui-sans-serif,system-ui,sans-serif;color:rgba(255,255,255,.66);text-align:center;max-width:152px}
+.na-qr-wrap{position:relative;display:block;line-height:0;margin-top:4px}
+.na-qr{width:104px;height:auto;display:block;border-radius:5px;background:#fff;padding:5px}
+.na-qr-lbl{
+  position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:2;white-space:nowrap;
+  font:700 6px/1 'Space Grotesk',ui-sans-serif,system-ui,sans-serif;letter-spacing:.16em;
+  color:#fff;background:#e11d2e;border-radius:3px;padding:3px 6px;
+}
+.na-badge-hint{font:600 6px/1 'Space Grotesk',ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 .na-flip-tools{display:flex;align-items:center;justify-content:center;gap:6px;color:#e8e8e8;max-width:100%}
-.na-flip-tools svg{width:16px;height:16px;fill:currentColor;display:block;flex:none}
-.na-cc{font:700 8px/1 var(--na-sans,ui-sans-serif,system-ui,sans-serif);border:1px solid rgba(255,255,255,.5);border-radius:3px;padding:3px 4px;color:#e8e8e8;letter-spacing:.02em}
+.na-flip-tools svg{width:14px;height:14px;fill:currentColor;display:block;flex:none}
+.na-cc{font:700 7px/1 'Space Grotesk',ui-sans-serif,system-ui,sans-serif;border:1px solid rgba(255,255,255,.5);border-radius:3px;padding:3px 4px;color:#e8e8e8;letter-spacing:.02em}
+.na-badge-save{
+  font:700 6.5px/1 'Space Grotesk',ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+  color:#fff;text-decoration:none;border:1px solid rgba(225,29,46,.7);border-radius:20px;
+  padding:5px 10px;background:rgba(225,29,46,.16);
+}
+.na-badge-save:hover{background:#e11d2e}
 .na-sel{
   position:absolute;inset:7px;pointer-events:none;border-radius:5px;
   border:1px solid rgba(255,45,63,.42);
@@ -267,15 +322,30 @@ body.nx-menu-open{overflow:hidden}
 }
 @media (max-width:600px){
   .na-ident{gap:12px}
-  .na-flip{width:124px;height:124px;border-radius:16px}
-  .na-flip-face{border-radius:16px}
-  .na-flip-back{padding:7px;gap:4px}
-  .na-flip-back img{width:70%;padding:4px;border-radius:4px}
-  .na-flip-tools{gap:4px}
-  .na-flip-tools svg{width:14px;height:14px}
-  .na-cc{font-size:7px;padding:2px 3px}
+  .na-strap{width:24px;height:66px}
+  .na-strap span{font-size:4.5px;letter-spacing:.14em}
+  .na-clip{width:28px;height:38px}
+  .na-flip{width:138px;height:202px;border-radius:12px}
+  .na-flip-face{border-radius:12px}
+  .na-flip-front img{object-position:50% 22%}
+  .na-badge-mono{font-size:6.5px;padding:3px 4px;top:7px;inset-inline-start:7px}
+  .na-badge-strip{top:30px;bottom:48px;font-size:4px;letter-spacing:.2em;inset-inline-end:5px}
+  .na-badge-id{padding:20px 8px 8px;gap:3px}
+  .na-badge-id b{font-size:9.5px}
+  .na-badge-id em{font-size:5.5px;letter-spacing:.16em}
+  .na-flip-back{padding:8px 7px;gap:4px}
+  .na-badge-who{font-size:6px;letter-spacing:.14em}
+  .na-badge-bio{font-size:5.5px;max-width:112px;line-height:1.35}
+  .na-qr{width:76px;padding:4px;border-radius:4px}
+  .na-qr-lbl{font-size:5px;padding:2px 4px;top:-5px}
+  .na-badge-hint{font-size:5px;letter-spacing:.1em}
+  .na-flip-tools{gap:3px}
+  .na-flip-tools svg{width:11px;height:11px}
+  .na-cc{font-size:6px;padding:2px 3px}
+  .na-badge-save{font-size:5.5px;padding:4px 8px}
 }
 @media (prefers-reduced-motion: reduce){
+  .na-swing{animation:none}
   .na-flip-inner{transition:none}
   .na-flip.is-flipped .na-flip-inner{transform:none}
   .na-flip-face{transition:opacity .25s}
