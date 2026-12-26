@@ -14,6 +14,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Nagham Arkoup portfolio: Dokkan El Kotob, Forsafeed and ALANETCH project covers">
 <meta property="og:url" content="https://naghamarkoup.github.io/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
 <meta property="og:site_name" content="Nagham Arkoup">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nagham Arkoup — UI/UX &amp; Product Designer">
@@ -21,6 +23,9 @@
 <meta name="twitter:image" content="https://naghamarkoup.github.io/og.jpg">
 <meta name="author" content="Nagham Arkoup">
 <link rel="canonical" href="https://naghamarkoup.github.io/">
+<link rel="alternate" hreflang="en" href="https://naghamarkoup.github.io/">
+<link rel="alternate" hreflang="ar" href="https://naghamarkoup.github.io/ar.html">
+<link rel="alternate" hreflang="x-default" href="https://naghamarkoup.github.io/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,6 +34,7 @@
   "jobTitle": "UI/UX & Product Designer",
   "description": "UI/UX designer in Alexandria, Egypt. Mobile apps, admin dashboards, landing pages and Arabic RTL interfaces.",
   "url": "https://naghamarkoup.github.io/",
+  "inLanguage": "en",
   "image": "https://naghamarkoup.github.io/og.jpg",
   "email": "mailto:naghamarqop@gmail.com",
   "address": {"@type": "PostalAddress", "addressLocality": "Alexandria", "addressCountry": "EG"},
@@ -45,7 +51,7 @@
 <link rel="preload" href="spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=7">
-<link rel="stylesheet" href="content.css?v=7">
+<link rel="stylesheet" href="content.css?v=8">
 </head>
 <body>
 <nav class="nx-nav" aria-label="Sections">
@@ -59,6 +65,7 @@
     <a href="#contact">Contact</a>
   </div>
   <div class="nx-nav-actions">
+    <div class="nx-lang" aria-label="Language"><a href="index.html" hreflang="en" lang="en" class="is-on" aria-current="true">EN</a><a href="ar.html" hreflang="ar" lang="ar">ع</a></div>
     <a class="nx-nav-cv" href="nagham-arkoup-cv.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a>
     <a class="nx-nav-cta" href="mailto:naghamarqop@gmail.com">Email me</a>
     <button class="nx-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nx-mobile-menu">
@@ -448,6 +455,23 @@
     </footer>
   </div>
 </div>
+<script>
+(function () {
+  var KEY = 'nagham-lang';
+  var pageLang = document.documentElement.lang || 'en';
+  var stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) {}
+  if (stored && stored !== pageLang) {
+    var other = pageLang === 'en' ? 'ar.html' : 'index.html';
+    if (stored === (pageLang === 'en' ? 'ar' : 'en')) { location.replace(other); return; }
+  }
+  document.querySelectorAll('.nx-lang a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      try { localStorage.setItem(KEY, a.getAttribute('lang')); } catch (e) {}
+    });
+  });
+})();
+</script>
 <script>
 (function () {
   var items = Array.prototype.slice.call(document.querySelectorAll('.na-rv'));

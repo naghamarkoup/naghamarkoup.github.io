@@ -1,0 +1,53 @@
+/* Nagham Arkoup — Arabic (RTL) overrides. Loaded only by ar.html. */
+
+html[dir="rtl"] body{
+  font-family:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;
+}
+html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3,html[dir="rtl"] .na-kicker,
+html[dir="rtl"] .nx-mark,html[dir="rtl"] .nx-edu-row h3,html[dir="rtl"] .na-svc-item h3,
+html[dir="rtl"] .na-step h3,html[dir="rtl"] .nx-links a,html[dir="rtl"] .nx-nav-cta,
+html[dir="rtl"] .nx-nav-cv,html[dir="rtl"] .nx-mobile a,html[dir="rtl"] .na-btn,
+html[dir="rtl"] .nx-edu-sub,html[dir="rtl"] .na-fact b,html[dir="rtl"] .na-idx,
+html[dir="rtl"] .nx-fact-row dt,html[dir="rtl"] .nx-kind,html[dir="rtl"] .nx-co,
+html[dir="rtl"] .na-role,html[dir="rtl"] .na-when{
+  font-family:'IBM Plex Sans Arabic','Space Grotesk',sans-serif;
+  letter-spacing:0;
+}
+html[dir="rtl"] .na-kicker,html[dir="rtl"] .nx-links a,html[dir="rtl"] .nx-nav-cta,
+html[dir="rtl"] .nx-nav-cv,html[dir="rtl"] .nx-mobile a,html[dir="rtl"] .na-btn,
+html[dir="rtl"] .nx-edu-sub,html[dir="rtl"] .na-tag,html[dir="rtl"] .na-fact span,
+html[dir="rtl"] .na-eyebrow,html[dir="rtl"] .nx-fact-row dt,html[dir="rtl"] .nx-kind,
+html[dir="rtl"] .na-role,html[dir="rtl"] .na-when,html[dir="rtl"] .na-meta{
+  letter-spacing:0;
+  text-transform:none;
+}
+html[dir="rtl"] .na-hero h1{font-family:'IBM Plex Sans Arabic','Space Grotesk',sans-serif;letter-spacing:0;line-height:1.15}
+html[dir="rtl"] .na-hero h1 .na-out{letter-spacing:0}
+html[dir="rtl"] .na-head h2{letter-spacing:0}
+html[dir="rtl"] .na-head h2::after{left:auto;right:0;transform-origin:right center}
+html[dir="rtl"] .na-step::before{left:auto;right:0;transform-origin:right center}
+html[dir="rtl"] .na-idx{left:auto;right:14px}
+html[dir="rtl"] .na-go{right:auto;left:14px}
+html[dir="rtl"] .na-mq{animation-direction:reverse}
+html[dir="rtl"] .na-btn span[aria-hidden="true"],
+html[dir="rtl"] .na-card-link a span:last-child,
+html[dir="rtl"] .na-socials a span[aria-hidden="true"],
+html[dir="rtl"] .nx-nav-cv span[aria-hidden="true"]{display:inline-block;transform:scaleX(-1)}
+html[dir="rtl"] .nx-mobile a:hover,html[dir="rtl"] .nx-mobile a:active{padding-left:2px;padding-right:6px}
+html[dir="rtl"] .na-lead,html[dir="rtl"] .nx-about-copy p,html[dir="rtl"] .na-body p,
+html[dir="rtl"] .na-svc-item p,html[dir="rtl"] .na-step p,html[dir="rtl"] .nx-edu-row p,
+html[dir="rtl"] .na-head p{line-height:1.85}
+html[dir="rtl"] .na-meta,html[dir="rtl"] .na-when,html[dir="rtl"] .nx-edu-when{font-variant-numeric:normal}
+html[dir="rtl"] .nx-mark-sub{display:none}
+@media (max-width:600px){
+  html[dir="rtl"] .na-idx{right:9px;left:auto}
+  html[dir="rtl"] .na-go{left:9px;right:auto}
+  html[dir="rtl"] .na-card-link{justify-self:start}
+}
+
+/* marquee: flow the other way so the Arabic strip stays visible */
+@keyframes naSlideRtl{to{transform:translate3d(50%,0,0)}}
+html[dir="rtl"] .na-mq{animation-name:naSlideRtl}
+html[dir="rtl"] .na-mq span{font-family:'IBM Plex Sans Arabic','Space Grotesk',sans-serif;letter-spacing:0}
+/* the outlined second name does not read well in Arabic script: fill it with the accent */
+html[dir="rtl"] .na-hero h1 .na-out{color:var(--na-red-bright);-webkit-text-stroke:0}

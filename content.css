@@ -204,3 +204,9 @@ body.nx-menu-open{overflow:hidden}
   .nx-burger{display:inline-flex}
   .nx-nav-cv{display:none}
 }
+
+/* ---------- language switch ---------- */
+.nx-lang{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03)}
+.nx-lang a{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 6px;border-radius:7px;font-size:11px;font-weight:600;letter-spacing:.06em;color:#a7a6ae;text-decoration:none;transition:background .25s,color .25s}
+.nx-lang a:hover{color:#fff}
+.nx-lang a.is-on{background:#b5121b;color:#fff}
