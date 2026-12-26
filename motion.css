@@ -87,6 +87,7 @@
   0%{transform:scale(1.05) translate3d(0,0,0)}
   100%{transform:scale(1.1) translate3d(-1.1%,-1.2%,0)}
 }
+.na-card:not(.is-live) .na-px{transform:none!important}
 .na-card.is-live .na-kb{
   animation:naKen 28s ease-in-out infinite alternate;
   animation-play-state:running;
