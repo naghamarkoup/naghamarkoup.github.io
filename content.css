@@ -399,6 +399,7 @@ body.nx-menu-open{overflow:hidden}
   .na-ident{order:1}
   .na-hero-copy>.nx-avail{order:0}
   .na-hero-copy>h1{order:2}
+  .na-hero-copy>.na-hero-title{order:2}
   .na-hero-copy>.na-lead{order:3}
   .na-hero-copy>.na-cta{order:4}
   .na-facts{order:5}
@@ -415,3 +416,11 @@ body.nx-menu-open{overflow:hidden}
   .na-hero h1 .na-out{display:block}
   .na-hero-copy .nx-avail{margin-bottom:24px}
 }
+
+/* ---------- title line under the hero name ---------- */
+.na-hero-title{display:flex;flex-direction:column;gap:5px;margin:16px 0 0}
+.na-hero-title .l1{font-size:clamp(11.5px,1.1vw,13.5px);font-weight:600;letter-spacing:.01em;color:#c9c7ce;line-height:1.35}
+.na-hero-title .l2{font-size:clamp(10.5px,.95vw,12px);font-weight:500;letter-spacing:.01em;color:#8b8a93;line-height:1.35}
+/* the badge sits centred with the name column on desktop and centred on phones */
+@media (min-width:1024px){.na-ident{align-self:center}}
+@media (max-width:1023px){.na-ident{align-self:center;margin:0 auto}}
