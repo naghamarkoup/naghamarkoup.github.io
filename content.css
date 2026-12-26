@@ -162,3 +162,45 @@ section[id]{scroll-margin-top:76px}
   background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);
 }
 @media (min-width:768px){.nx-certs{padding:14px 16px 22px}.nx-certs span{font-size:11px}}
+
+/* ---------- mobile nav: burger + panel (shown below the inline-links breakpoint) ---------- */
+.nx-nav-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+.nx-burger{display:none;position:relative;width:40px;height:34px;padding:0;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .3s,background .3s}
+.nx-burger span{position:absolute;left:50%;width:16px;height:2px;border-radius:2px;background:#fff;transform:translateX(-50%);transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s,background .3s}
+.nx-burger span:nth-child(1){top:11px}
+.nx-burger span:nth-child(2){top:16px}
+.nx-burger span:nth-child(3){top:21px}
+.nx-burger.is-open{border-color:rgba(225,29,46,.6);background:rgba(181,18,27,.18)}
+.nx-burger.is-open span{background:#e11d2e}
+.nx-burger.is-open span:nth-child(1){transform:translateX(-50%) translateY(5px) rotate(45deg)}
+.nx-burger.is-open span:nth-child(2){opacity:0}
+.nx-burger.is-open span:nth-child(3){transform:translateX(-50%) translateY(-5px) rotate(-45deg)}
+
+.nx-mobile-scrim{position:fixed;left:0;right:0;top:56px;bottom:0;z-index:78;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.nx-mobile-scrim[hidden]{display:none}
+.nx-mobile{
+  position:fixed;left:0;right:0;top:56px;z-index:79;
+  display:flex;flex-direction:column;
+  padding:6px 20px 20px;
+  background:rgba(5,5,7,.985);
+  border-bottom:1px solid rgba(225,29,46,.42);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.9);
+  max-height:calc(100vh - 56px);overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.nx-mobile[hidden]{display:none}
+.nx-mobile a{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:15px 2px;border-bottom:1px solid rgba(255,255,255,.07);
+  font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:#fff;text-decoration:none;
+  transition:color .25s,padding-left .25s;
+}
+.nx-mobile a:hover,.nx-mobile a:active{color:#e11d2e;padding-left:6px}
+.nx-mobile a.nx-mobile-cv{border-bottom:0;margin-top:6px;padding-top:16px;color:#e11d2e}
+body.nx-menu-open{overflow:hidden}
+
+@media (max-width:959px){
+  .nx-burger{display:inline-flex}
+  .nx-nav-cv{display:none}
+}

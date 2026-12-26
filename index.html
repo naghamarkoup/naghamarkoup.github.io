@@ -45,7 +45,7 @@
 <link rel="preload" href="spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=7">
-<link rel="stylesheet" href="content.css?v=6">
+<link rel="stylesheet" href="content.css?v=7">
 </head>
 <body>
 <nav class="nx-nav" aria-label="Sections">
@@ -58,10 +58,25 @@
     <a href="#education">Education</a>
     <a href="#contact">Contact</a>
   </div>
-  <a class="nx-nav-cv" href="nagham-arkoup-cv.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a>
-  <a class="nx-nav-cta" href="mailto:naghamarqop@gmail.com">Email me</a>
+  <div class="nx-nav-actions">
+    <a class="nx-nav-cv" href="nagham-arkoup-cv.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a>
+    <a class="nx-nav-cta" href="mailto:naghamarqop@gmail.com">Email me</a>
+    <button class="nx-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nx-mobile-menu">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+  </div>
 </nav>
 <div class="nx-navspacer"></div>
+<div class="nx-mobile-scrim" id="nx-mobile-scrim" hidden></div>
+<nav class="nx-mobile" id="nx-mobile-menu" aria-label="Sections" hidden>
+  <a href="#work">Work</a>
+  <a href="#about">About</a>
+  <a href="#process">Process</a>
+  <a href="#experience">Experience</a>
+  <a href="#education">Education</a>
+  <a href="#contact">Contact</a>
+  <a class="nx-mobile-cv" href="nagham-arkoup-cv.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">&#8599;</span></a>
+</nav>
 <div class="na-page">
   <div class="na-bg" aria-hidden="true">
     <div class="na-bg-glow"></div>
@@ -449,6 +464,38 @@
     });
   }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
   items.forEach(function (el) { io.observe(el); });
+})();
+</script>
+<script>
+(function () {
+  var burger = document.querySelector('.nx-burger');
+  var menu = document.getElementById('nx-mobile-menu');
+  var scrim = document.getElementById('nx-mobile-scrim');
+  if (!burger || !menu || !scrim) return;
+  function setOpen(open) {
+    menu.hidden = !open;
+    scrim.hidden = !open;
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    burger.classList.toggle('is-open', open);
+    document.body.classList.toggle('nx-menu-open', open);
+  }
+  burger.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setOpen(menu.hidden);
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) setOpen(false);
+  });
+  scrim.addEventListener('click', function () { setOpen(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !menu.hidden) setOpen(false);
+  });
+  document.addEventListener('click', function (e) {
+    if (menu.hidden) return;
+    if (menu.contains(e.target) || burger.contains(e.target)) return;
+    setOpen(false);
+  });
 })();
 </script>
 </body>
