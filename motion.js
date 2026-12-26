@@ -152,6 +152,37 @@
     });
   };
 
+  /* ---------- 4b. design-tool selection frame on each project image ---------- */
+  cards.forEach(function (card) {
+    var shot = card.querySelector('.na-shot');
+    if (!shot || shot.querySelector('.na-sel-card')) return;
+    var img = shot.querySelector('img');
+    if (!img) return;
+    var w = img.getAttribute('width');
+    var h = img.getAttribute('height');
+    var ov = document.createElement('span');
+    ov.className = 'na-sel na-sel-card';
+    ov.setAttribute('aria-hidden', 'true');
+    var chip = document.createElement('span');
+    chip.className = 'na-sel-chip na-sel-frame';
+    chip.textContent = 'Selected';
+    ov.appendChild(chip);
+    if (w && h) {
+      var dim = document.createElement('span');
+      dim.className = 'na-dim';
+      var t1 = document.createElement('i');
+      var t2 = document.createElement('i');
+      var r1 = document.createElement('b');
+      var r2 = document.createElement('b');
+      var val = document.createElement('em');
+      val.textContent = w + ' \u00d7 ' + h;
+      dim.appendChild(t1); dim.appendChild(r1); dim.appendChild(val);
+      dim.appendChild(r2); dim.appendChild(t2);
+      ov.appendChild(dim);
+    }
+    shot.appendChild(ov);
+  });
+
   /* ---------- 5. hero flip card: portrait / QR ---------- */
   var flip = document.querySelector('.na-flip');
   if (flip) {
@@ -188,7 +219,7 @@
         var rect = flip.getBoundingClientRect();
         if (rect.bottom < 0 || rect.top > (window.innerHeight || 800)) return;
         setFlipped(!isFlipped());
-      }, 4500);
+      }, 4000);
     }
   }
 
