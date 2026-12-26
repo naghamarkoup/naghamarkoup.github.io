@@ -337,6 +337,10 @@ body{background:#050507}
   color:var(--na-muted);font-size:13px;
 }
 
+/* ---------- extra screens row inside a project card ---------- */
+.na-shots{margin:16px 0 0;padding:18px;display:flex;justify-content:center;border:1px solid var(--na-line);border-radius:14px;background:radial-gradient(120% 150% at 50% 0%,rgba(124,45,180,.22),rgba(0,0,0,0) 72%),#0b0b0e;grid-column:1 / -1}
+.na-shots img{display:block;width:100%;max-width:566px;height:auto;border-radius:10px}
+
 /* ---------- muted note inside a project card ---------- */
 .na-note{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--na-line);color:var(--na-muted);font-size:13px}
 
