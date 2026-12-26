@@ -414,7 +414,7 @@ body.nx-menu-open{overflow:hidden}
   .na-facts{grid-area:facts}
   .na-hero h1{font-size:clamp(46px,7vw,104px);margin-top:0}
   .na-hero h1 .na-out{display:block}
-  .na-hero-copy .nx-avail{margin-bottom:24px}
+  .na-hero-copy .nx-avail{margin-bottom:14px}
 }
 
 /* ---------- title line under the hero name ---------- */
@@ -443,4 +443,29 @@ body.nx-menu-open{overflow:hidden}
   html[dir="rtl"] .na-ident{order:0}
   html[dir="rtl"] .na-hero-copy{order:1}
   .na-facts{order:3;flex:1 0 100%}
+}
+
+/* ---------- short lanyard: fixed short strap, no extension ---------- */
+.na-strap{height:82px;margin-top:-82px}
+.na-swing{transform-origin:50% -82px}
+@media (max-width:1023px){
+  .na-strap{height:58px;margin-top:-58px}
+  .na-swing{transform-origin:50% -58px}
+}
+
+/* ---------- hero spacing scale: 8 / 16 / 24 / 32 ---------- */
+.na-ident{margin:0 0 16px}
+.nx-avail{margin-bottom:16px}
+.na-hero h1{margin-top:0}
+.na-hero-title{margin-top:8px}
+.na-lead{margin-top:16px}
+.na-cta{margin-top:24px}
+.na-facts{margin-top:32px}
+@media (min-width:1024px){
+  .na-hero-copy .nx-avail{margin-bottom:16px}
+  .na-hero-copy .na-hero h1, .na-hero h1{margin-top:0}
+}
+@media (max-width:1023px){
+  .na-hero h1{margin-top:0}
+  .na-hero{padding-top:40px}
 }
