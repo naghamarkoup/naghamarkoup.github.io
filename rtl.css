@@ -51,3 +51,8 @@ html[dir="rtl"] .na-mq{animation-name:naSlideRtl}
 html[dir="rtl"] .na-mq span{font-family:'IBM Plex Sans Arabic','Space Grotesk',sans-serif;letter-spacing:0}
 /* the outlined second name does not read well in Arabic script: fill it with the accent */
 html[dir="rtl"] .na-hero h1 .na-out{color:var(--na-red-bright);-webkit-text-stroke:0}
+/* Arabic glyphs sit larger than Latin caps: scale the hero name and give it air */
+html[dir="rtl"] .na-hero h1{font-size:clamp(32px,7.6vw,84px);line-height:1.28;text-transform:none;-webkit-text-stroke:0;margin-top:14px}
+html[dir="rtl"] .na-hero h1 .na-out{-webkit-text-stroke:0}
+html[dir="rtl"] .na-eyebrow{font-size:12px}
+html[dir="rtl"] .na-lead{max-width:30em;line-height:1.9}
