@@ -469,3 +469,16 @@ body.nx-menu-open{overflow:hidden}
   .na-hero h1{margin-top:0}
   .na-hero{padding-top:40px}
 }
+
+/* ---------- REMOTE chip inside the availability pill: nested radius ---------- */
+.nx-remote{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:3px 6px;border-radius:999px;border:1px solid rgba(225,29,46,.42);
+  background:rgba(181,18,27,.24);
+  font-size:inherit;font-weight:700;line-height:1;color:#e11d2e;
+  margin:0 0 0 2px;
+}
+html[dir="rtl"] .nx-remote{margin:0 2px 0 0}
+@media (max-width:600px){
+  .nx-avail .nx-remote{font-size:inherit;padding:3px 6px;border-radius:999px;line-height:1}
+}
